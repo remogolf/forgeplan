@@ -1,0 +1,342 @@
+{
+	"salesOrders": [
+		{
+			"pk": 1001,
+			"reference": "SO-001",
+			"customer": 501,
+			"creation_date": "2026-03-20",
+			"start_date": "2026-03-24",
+			"target_date": "2026-04-10",
+			"status": 20,
+			"status_text": "Open",
+			"overdue": false,
+			"customer_detail": {
+				"pk": 501,
+				"name": "Example Customer"
+			}
+		}
+	],
+	"salesOrderLines": [
+		{
+			"pk": 1101,
+			"order": 1001,
+			"part": 100,
+			"quantity": 10,
+			"reference": "SO-001-1",
+			"target_date": null,
+			"allocated": 2,
+			"shipped": 1,
+			"overdue": false
+		}
+	],
+	"salesOrderStatuses": [
+		{
+			"pk": 1,
+			"key": 20,
+			"name": "open",
+			"label": "Open",
+			"logical_key": 20,
+			"model_name": "Sales Order",
+			"reference_status": 20
+		}
+	],
+	"builds": [
+		{
+			"pk": 2001,
+			"reference": "BO-001",
+			"part": 100,
+			"quantity": 5,
+			"completed": 2,
+			"start_date": "2026-04-01",
+			"target_date": "2026-04-08",
+			"completion_date": null,
+			"status": 20,
+			"status_text": "Production",
+			"sales_order": 1001,
+			"external": false,
+			"overdue": false
+		}
+	],
+	"buildStatuses": [
+		{
+			"pk": 2,
+			"key": 20,
+			"name": "production",
+			"label": "Production",
+			"logical_key": 20,
+			"model_name": "Build",
+			"reference_status": 20
+		}
+	],
+	"purchaseOrders": [
+		{
+			"pk": 3001,
+			"reference": "PO-001",
+			"supplier": 701,
+			"supplier_name": "Example Supplier",
+			"creation_date": "2026-03-28",
+			"target_date": "2026-04-12",
+			"complete_date": null,
+			"status": 30,
+			"status_text": "Placed",
+			"overdue": false,
+			"destination": 601
+		}
+	],
+	"purchaseOrderLines": [
+		{
+			"pk": 3101,
+			"order": 3001,
+			"part": 900,
+			"internal_part": 200,
+			"internal_part_name": "Widget Component",
+			"quantity": 20,
+			"received": 5,
+			"reference": "PO-001-1",
+			"target_date": "2026-04-11",
+			"build_order": null,
+			"destination": 601,
+			"overdue": false
+		}
+	],
+	"purchaseOrderStatuses": [
+		{
+			"pk": 3,
+			"key": 30,
+			"name": "placed",
+			"label": "Placed",
+			"logical_key": 30,
+			"model_name": "Purchase Order",
+			"reference_status": 30
+		}
+	],
+	"stockItems": [
+		{
+			"pk": 4001,
+			"part": 100,
+			"location": 601,
+			"quantity": 3,
+			"allocated": 1,
+			"serial": null,
+			"batch": "FG-A",
+			"build": 2001,
+			"purchase_order": null,
+			"sales_order": 1001,
+			"status": 10,
+			"status_text": "OK",
+			"supplier_part": null,
+			"in_stock": true,
+			"updated": "2026-04-01T08:15:00Z",
+			"stocktake_date": null,
+			"location_detail": {
+				"pk": 601,
+				"name": "Main Stores",
+				"pathstring": "/Main Stores/FG/"
+			}
+		},
+		{
+			"pk": 4002,
+			"part": 200,
+			"location": 602,
+			"quantity": 50,
+			"allocated": 10,
+			"serial": null,
+			"batch": "C-LOT-1",
+			"build": null,
+			"purchase_order": 3001,
+			"sales_order": null,
+			"status": 10,
+			"status_text": "OK",
+			"supplier_part": 900,
+			"in_stock": true,
+			"updated": "2026-04-01T08:15:00Z",
+			"stocktake_date": null,
+			"location_detail": {
+				"pk": 602,
+				"name": "Component Stores",
+				"pathstring": "/Main Stores/Components/"
+			}
+		}
+	],
+	"parts": [
+		{
+			"pk": 100,
+			"IPN": "FG-100",
+			"name": "Widget Assembly",
+			"description": "Finished good",
+			"revision": "A",
+			"active": true,
+			"assembly": true,
+			"component": false,
+			"purchaseable": true,
+			"salable": true,
+			"trackable": false,
+			"units": "ea",
+			"default_location": 601,
+			"default_supplier": null,
+			"minimum_stock": 5
+		},
+		{
+			"pk": 200,
+			"IPN": "CMP-200",
+			"name": "Widget Component",
+			"description": "Component",
+			"revision": null,
+			"active": true,
+			"assembly": false,
+			"component": true,
+			"purchaseable": true,
+			"salable": false,
+			"trackable": false,
+			"units": "ea",
+			"default_location": 602,
+			"default_supplier": 900,
+			"minimum_stock": 10
+		}
+	],
+	"bomItems": [
+		{
+			"pk": 5001,
+			"part": 100,
+			"sub_part": 200,
+			"quantity": 2,
+			"reference": "BOM-1",
+			"attrition": 0.05,
+			"setup_quantity": 1,
+			"rounding_multiple": null,
+			"allow_variants": false,
+			"inherited": false,
+			"optional": false,
+			"consumable": false,
+			"validated": true,
+			"substitutes": []
+		}
+	],
+	"supplierParts": [
+		{
+			"pk": 900,
+			"part": 200,
+			"supplier": 701,
+			"SKU": "CMP-200-A",
+			"MPN": "M-CMP-200-A",
+			"description": "Primary supplier part",
+			"active": true,
+			"packaging": "bag",
+			"pack_quantity": "10",
+			"pack_quantity_native": 10,
+			"link": null,
+			"note": null,
+			"notes": null,
+			"in_stock": 50,
+			"updated": "2026-03-30T10:00:00Z",
+			"manufacturer_part": null,
+			"supplier_detail": {
+				"pk": 701,
+				"name": "Example Supplier"
+			}
+		},
+		{
+			"pk": 901,
+			"part": 200,
+			"supplier": 702,
+			"SKU": "CMP-200-B",
+			"MPN": "M-CMP-200-B",
+			"description": "Secondary supplier part",
+			"active": true,
+			"packaging": "reel",
+			"pack_quantity": "100",
+			"pack_quantity_native": 100,
+			"link": null,
+			"note": "Lead time 3 weeks",
+			"notes": null,
+			"in_stock": 0,
+			"updated": "2026-03-30T10:00:00Z",
+			"manufacturer_part": null,
+			"supplier_detail": {
+				"pk": 702,
+				"name": "Fallback Supplier"
+			}
+		},
+		{
+			"pk": 903,
+			"part": 200,
+			"supplier": 703,
+			"SKU": "CMP-200-C",
+			"MPN": "M-CMP-200-C",
+			"description": "Ambiguous supplier part",
+			"active": true,
+			"packaging": "tray",
+			"pack_quantity": "50",
+			"pack_quantity_native": 50,
+			"link": null,
+			"note": null,
+			"notes": null,
+			"in_stock": 0,
+			"updated": "2026-03-30T10:00:00Z",
+			"manufacturer_part": null,
+			"supplier_detail": {
+				"pk": 703,
+				"name": "Ambiguous Supplier"
+			}
+		}
+	],
+	"parameters": [
+		{
+			"pk": 8001,
+			"template": 8101,
+			"model_type": "company.supplierpart",
+			"model_id": 900,
+			"data": "14",
+			"data_numeric": 14,
+			"note": null,
+			"updated": "2026-03-30T10:00:00Z",
+			"template_detail": {
+				"pk": 8101,
+				"name": "Lead Time",
+				"units": "days",
+				"description": "Supplier lead time",
+				"model_type": null,
+				"choices": null,
+				"enabled": true
+			}
+		},
+		{
+			"pk": 8004,
+			"template": 8104,
+			"model_type": "company.supplierpart",
+			"model_id": 903,
+			"data": "10",
+			"data_numeric": 10,
+			"note": null,
+			"updated": "2026-03-30T10:00:00Z",
+			"template_detail": {
+				"pk": 8104,
+				"name": "Lead Time",
+				"units": "days",
+				"description": "Primary supplier lead time",
+				"model_type": null,
+				"choices": null,
+				"enabled": true
+			}
+		},
+		{
+			"pk": 8005,
+			"template": 8105,
+			"model_type": "company.supplierpart",
+			"model_id": 903,
+			"data": "12",
+			"data_numeric": 12,
+			"note": null,
+			"updated": "2026-03-30T10:00:00Z",
+			"template_detail": {
+				"pk": 8105,
+				"name": "Lead Time Override",
+				"units": "days",
+				"description": "Alternate supplier lead time",
+				"model_type": null,
+				"choices": null,
+				"enabled": true
+			}
+		}
+	]
+}
